@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Elektronik</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+    <!-- Area Status / Nama Tamu -->
+    <div id="guest-info">
+        <h2 id="guest-name">Memuat data tamu...</h2>
+        <p id="guest-status"></p>
+    </div>
+
+    <!-- Area Form Ucapan -->
+    <div id="message-form-container" style="display: none;">
+        <h3>Kirim Ucapan</h3>
+        <textarea id="message-input" maxlength="400" placeholder="Tulis ucapan Anda (maks 400 karakter)..."></textarea>
+        <br>
+        <span id="char-count">0/400</span>
+        <br>
+        <button id="btn-send">Kirim Ucapan</button>
+        <p id="form-feedback" style="color: red;"></p>
+    </div>
+
+    <!-- Area Daftar Ucapan -->
+    <div id="messages-container">
+        <h3>Ucapan & Doa</h3>
+        <div id="messages-list">
+            <!-- Ucapan akan dimuat di sini oleh app.js -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
