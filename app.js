@@ -6,7 +6,7 @@
 // --- KONFIGURASI JSONBIN ---
 const BIN_ID = "6b2eaa4d20bef432c74546e6";
 // PENTING: Pastikan ini adalah Access Key (Restricted), BUKAN Master Key utama akun Anda.
-const ACCESS_KEY = "$2a$10$BTz8qwmky6hLTmrxFcMOseRvIa6EHUWpbtrZU/kVx88Dcc.qqbzgG";
+const ACCESS_KEY = "$2a$10$mFapWQl3QlGyz6sBHy2rlegjwJPr9OGgomU27qGUaH95PCHYdqDO.";
 const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
 
 // State Global
@@ -123,7 +123,7 @@ async function loadMessages() {
         const response = await fetch(`${JSONBIN_URL}/latest`, {
             method: "GET",
             headers: {
-                "X-Master-Key": ACCESS_KEY
+                "X-Access-Key": ACCESS_KEY
             }
         });
         
@@ -199,7 +199,7 @@ async function sendMessage() {
         // 1. GET array terbaru terlebih dahulu (meminimalisir race condition)
         const getResponse = await fetch(`${JSONBIN_URL}/latest`, {
             method: "GET",
-            headers: { "X-Master-Key": ACCESS_KEY }
+            headers: { "X-Access-Key": ACCESS_KEY }
         });
         
         let latestArray = [];
@@ -225,7 +225,7 @@ async function sendMessage() {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
-                "X-Master-Key": ACCESS_KEY
+                "X-Access-Key": ACCESS_KEY
             },
             body: JSON.stringify(latestArray)
         });
